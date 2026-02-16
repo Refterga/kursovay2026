@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife | Тренировки</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="{{ url_for('index') }}" class="logo">Fit<span class="highlight">Life</span></a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Главная</a></li>
+                <li><a href="{{ url_for('tips') }}">Советы</a></li>
+                <li><a href="{{ url_for('workouts') }}" class="active">Тренировки</a></li>
+                <li><a href="{{ url_for('about') }}">О нас</a></li>
+                {% if current_user.is_authenticated %}
+                    <li><a href="{{ url_for('dashboard') }}" class="btn-primary">Кабинет</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('login') }}" class="btn-primary">Войти</a></li>
+                {% endif %}
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <img src="https://images.unsplash.com/photo-1517963879466-e9b5ce3825bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1351&q=80" alt="Header" class="header-bg" referrerpolicy="no-referrer">
+        <h1>Программы <span class="highlight">Тренировок</span></h1>
+    </header>
+
+    <section>
+        <div class="container">
+            <h2 class="section-title">Выбери свой <span class="highlight">Уровень</span></h2>
+            
+            <!-- Новичок -->
+            <div class="about-section" style="margin-bottom: 80px;">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Новичок" referrerpolicy="no-referrer">
+                </div>
+                <div class="about-text">
+                    <h2>Для Начинающих</h2>
+                    <p>Программа "Full Body" (Все тело за тренировку). Идеально для старта. Выполняйте 3 раза в неделю. Эта программа подготовит ваши связки и мышцы к более серьезным нагрузкам.</p>
+                    <ul style="margin-bottom: 20px; list-style: disc; margin-left: 20px; color: var(--text-gray);">
+                        <li>Приседания: 3 подхода по 12 раз</li>
+                        <li>Отжимания: 3 подхода по максимуму</li>
+                        <li>Тяга гантелей: 3 подхода по 12 раз</li>
+                        <li>Планка: 3 подхода по 30-45 секунд</li>
+                    </ul>
+                    <!-- Реальная ссылка на скачивание -->
+                    <a href="{{ url_for('static', filename='beginners_program.pdf') }}" download class="btn-secondary">Скачать Программу (PDF)</a>
+                </div>
+            </div>
+
+            <!-- Продвинутый -->
+            <div class="about-section" style="flex-direction: row-reverse; margin-bottom: 80px;">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Профи" referrerpolicy="no-referrer">
+                </div>
+                <div class="about-text">
+                    <h2>Для Продвинутых</h2>
+                    <p>Сплит-система "Верх/Низ" или 3-дневный сплит. Более высокая интенсивность для роста мышц. 4 тренировки в неделю. Фокус на прогрессии нагрузок.</p>
+                    <ul style="margin-bottom: 20px; list-style: disc; margin-left: 20px; color: var(--text-gray);">
+                        <li>Жим лежа: 4 подхода по 8-10 раз</li>
+                        <li>Подтягивания с весом: 4 подхода по 8 раз</li>
+                        <li>Становая тяга: 3 подхода по 6-8 раз</li>
+                        <li>Выпады с гантелями: 3 подхода по 12 раз</li>
+                    </ul>
+                    <!-- Реальная ссылка на скачивание -->
+                    <a href="{{ url_for('static', filename='advanced_program.pdf') }}" download class="btn-secondary">Скачать Программу (PDF)</a>
+                </div>
+            </div>
+
+            <!-- Домашние тренировки -->
+            <div class="about-section" style="margin-bottom: 80px;">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Домашние тренировки" referrerpolicy="no-referrer">
+                </div>
+                <div class="about-text">
+                    <h2>Домашние Тренировки</h2>
+                    <p>Нет времени на зал? Не проблема. Эффективная тренировка с собственным весом. Нужен только коврик и желание.</p>
+                    <ul style="margin-bottom: 20px; list-style: disc; margin-left: 20px; color: var(--text-gray);">
+                        <li>Берпи: 3 подхода по 15 раз</li>
+                        <li>Выпады: 3 подхода по 20 раз</li>
+                        <li>Отжимания с колен/классические: 3 подхода</li>
+                        <li>Скручивания на пресс: 3 подхода по 20 раз</li>
+                    </ul>
+                    <a href="{{ url_for('static', filename='home_program.pdf') }}" download class="btn-secondary">Скачать Программу (PDF)</a>
+                </div>
+            </div>
+
+            <!-- Йога и Растяжка -->
+            <div class="about-section" style="flex-direction: row-reverse;">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1544367563-12123d8965cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Йога" referrerpolicy="no-referrer">
+                </div>
+                <div class="about-text">
+                    <h2>Йога и Растяжка</h2>
+                    <p>Для тех, кто ищет гармонию и гибкость. Улучшает подвижность суставов, снимает стресс и укрепляет глубокие мышцы кора.</p>
+                    <ul style="margin-bottom: 20px; list-style: disc; margin-left: 20px; color: var(--text-gray);">
+                        <li>Поза Собаки мордой вниз</li>
+                        <li>Поза Воина</li>
+                        <li>Приветствие Солнцу</li>
+                        <li>Медитация 5 минут</li>
+                    </ul>
+                     <a href="{{ url_for('static', filename='yoga_guide.pdf') }}" download class="btn-secondary">Скачать Гайд (PDF)</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 FitLife Coursework. Все права защищены.</p>
+        <p style="margin-top: 10px; font-size: 0.9rem;"><a href="#" style="color: #888; text-decoration: none;">Политика конфиденциальности</a></p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

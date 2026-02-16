@@ -1,0 +1,57 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36" version="29.3.8">
+  <diagram id="1w2Mo8P35ttqLZOHCViZ" name="Страница-1">
+    <mxGraphModel dx="1042" dy="647" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="swimlane;html=1;startSize=20;horizontal=1;containerType=tree;glass=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Устройство Клиента&lt;/b&gt;" vertex="1">
+          <mxGeometry height="200" width="240" x="80" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="2" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;Веб-браузер&lt;/b&gt;" vertex="1">
+          <mxGeometry height="100" width="160" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="3" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
+          <mxGeometry height="20" relative="1" width="20" x="20" y="20" as="geometry">
+            <mxPoint x="-27" y="7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5" parent="3" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" value="HTML/CSS/JS" vertex="1">
+          <mxGeometry height="30" width="100" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="3" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" value="Графики (Chart.js)" vertex="1">
+          <mxGeometry height="30" width="120" x="25" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="swimlane;html=1;startSize=20;horizontal=1;containerType=tree;glass=0;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Сервер приложений&lt;/b&gt;" vertex="1">
+          <mxGeometry height="320" width="300" x="480" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="7" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;Среда выполнения Python&lt;/b&gt;" vertex="1">
+          <mxGeometry height="140" width="220" x="40" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="8" style="shape=module;jettyWidth=8;jettyHeight=4;align=left;spacingLeft=20;" value="Flask Application" vertex="1">
+          <mxGeometry height="40" width="160" x="30" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="8" style="shape=module;jettyWidth=8;jettyHeight=4;align=left;spacingLeft=20;" value="SQLAlchemy ORM" vertex="1">
+          <mxGeometry height="40" width="160" x="30" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="7" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;Файловая система&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="220" x="37" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="11" style="shape=file;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="database.db (SQLite)" vertex="1">
+          <mxGeometry height="50" width="100" x="60" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="14" edge="1" parent="7" source="8" style="endArrow=classic;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="11" value="Чтение / Запись">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="140" y="190" as="sourcePoint" />
+            <mxPoint x="140" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="13" edge="1" parent="1" source="2" style="endArrow=none;html=1;startArrow=classic;startFill=1;endFill=0;dashed=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="7" value="HTTP / HTTPS (Порт 5000)">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="350" y="250" as="sourcePoint" />
+            <mxPoint x="450" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
